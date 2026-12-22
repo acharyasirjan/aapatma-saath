@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Admin Login | Aapatma Saath</title>
+    <title>Login | Aapatma Saath</title>
 
     <style>
         * {
@@ -137,6 +137,41 @@
             box-shadow: 0 0 0 3px rgba(8, 126, 164, 0.10);
         }
 
+        /* PASSWORD SHOW/HIDE */
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+        }
+
+        .toggle-password:hover {
+            color: #087ea4;
+        }
+
+        .toggle-password svg {
+            width: 21px;
+            height: 21px;
+        }
+
         .login-button {
             width: 100%;
             padding: 13px;
@@ -232,6 +267,7 @@
 <body>
 
     <nav class="navbar">
+
         <div class="logo">🚨 Aapatma Saath</div>
 
         <div class="nav-links">
@@ -240,6 +276,7 @@
             <a href="/#how-it-works">How It Works</a>
             <a href="/#about">About</a>
         </div>
+
     </nav>
 
     <main class="page">
@@ -248,10 +285,10 @@
 
             <div class="icon">🔐</div>
 
-            <h1>Admin Login</h1>
+            <h1>Login</h1>
 
             <p class="subtitle">
-                Sign in to manage emergency reports.
+                Sign in to access your Aapatma Saath account.
             </p>
 
             {% if error %}
@@ -263,25 +300,61 @@
             <form method="POST" action="/login">
 
                 <div class="form-group">
+
                     <label for="username">Username</label>
+
                     <input
                         type="text"
                         id="username"
                         name="username"
                         placeholder="Enter your username"
+                        autocomplete="username"
                         required
                     >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        required
-                    >
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                            title="Show password"
+                        >
+
+                            <!-- Eye icon -->
+                            <svg id="eyeIcon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2">
+
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
                 </div>
 
                 <button type="submit" class="login-button">
@@ -290,7 +363,6 @@
 
             </form>
 
-            <!-- Create Account inside the same login box -->
             <div class="register-box">
 
                 <p class="register-text">
@@ -315,6 +387,45 @@
         © 2026 Aapatma Saath | Emergency Reporting System
     </footer>
 
+    <script>
+
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+        const eyeIcon = document.getElementById("eyeIcon");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                togglePassword.setAttribute("aria-label", "Hide password");
+                togglePassword.setAttribute("title", "Hide password");
+
+                eyeIcon.innerHTML = `
+                    <path d="M3 3L21 21"/>
+                    <path d="M10.5 10.5a2 2 0 0 0 3 3"/>
+                    <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a15.5 15.5 0 0 1-4 4.5"/>
+                    <path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.5 7 10 7a10 10 0 0 0 4-.8"/>
+                `;
+
+            } else {
+
+                passwordInput.type = "password";
+
+                togglePassword.setAttribute("aria-label", "Show password");
+                togglePassword.setAttribute("title", "Show password");
+
+                eyeIcon.innerHTML = `
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
-```
