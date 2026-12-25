@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from werkzeug.security import generate_password_hash
 
@@ -6,13 +7,13 @@ DATABASE = "data/users.db"
 
 
 def get_connection():
+    os.makedirs(os.path.dirname(DATABASE), exist_ok=True)
     connection = sqlite3.connect(DATABASE)
     connection.row_factory = sqlite3.Row
     return connection
 
 
 def initialize_database():
-
     connection = get_connection()
 
     connection.execute("""
@@ -26,37 +27,67 @@ def initialize_database():
         )
     """)
 
+    # Safe, additive migration for existing accounts.
+    existing_columns = {
+        row[1] for row in connection.execute("PRAGMA table_info(users)").fetchall()
+    }
+
+    new_columns = {
+        "emergency_contact_name": "TEXT",
+        "emergency_contact_relationship": "TEXT",
+        "emergency_contact_phone": "TEXT",
+    }
+
+    for column_name, column_type in new_columns.items():
+        if column_name not in existing_columns:
+            connection.execute(
+                f"ALTER TABLE users ADD COLUMN {column_name} {column_type}"
+            )
+
     connection.commit()
     connection.close()
 
 
-def create_user(full_name, username, email, password):
-
+def create_user(
+    full_name,
+    username,
+    email,
+    password,
+    emergency_contact_name,
+    emergency_contact_relationship,
+    emergency_contact_phone
+):
     connection = get_connection()
 
     try:
-
         hashed_password = generate_password_hash(password)
 
         connection.execute("""
-            INSERT INTO users
-            (full_name, username, email, password)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO users (
+                full_name,
+                username,
+                email,
+                password,
+                emergency_contact_name,
+                emergency_contact_relationship,
+                emergency_contact_phone
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
             full_name,
             username,
             email,
-            hashed_password
+            hashed_password,
+            emergency_contact_name,
+            emergency_contact_relationship,
+            emergency_contact_phone
         ))
 
         connection.commit()
-
         return True
 
     except sqlite3.IntegrityError:
-
         return False
 
     finally:
-
         connection.close()

@@ -12,6 +12,7 @@ from flask import (
 import os
 import json
 import sqlite3
+import re
 from datetime import datetime
 
 from werkzeug.utils import secure_filename
@@ -229,6 +230,25 @@ def register():
             ""
         ).strip()
 
+        emergency_contact_name = request.form.get(
+            "emergency_contact_name",
+            ""
+        ).strip()
+
+        emergency_contact_relationship = request.form.get(
+            "emergency_contact_relationship",
+            ""
+        ).strip()
+
+        emergency_contact_phone = request.form.get(
+            "emergency_contact_phone",
+            ""
+        ).strip()
+
+        contact_consent = request.form.get(
+            "contact_consent"
+        )
+
         # ------------------------------------------
         # VALIDATION
         # ------------------------------------------
@@ -268,6 +288,45 @@ def register():
                 error="Password must be at least 6 characters."
             )
 
+        if not emergency_contact_name:
+
+            return render_template(
+                "register.html",
+                error="Emergency contact name is required."
+            )
+
+        allowed_relationships = {
+            "Father", "Mother", "Brother", "Sister",
+            "Spouse", "Son", "Daughter", "Friend", "Relative", "Other"
+        }
+
+        if emergency_contact_relationship not in allowed_relationships:
+
+            return render_template(
+                "register.html",
+                error="Please select a valid relationship with your emergency contact."
+            )
+
+        normalized_contact_phone = re.sub(
+            r"[\s()-]",
+            "",
+            emergency_contact_phone
+        )
+
+        if not re.fullmatch(r"\+?[0-9]{7,15}", normalized_contact_phone):
+
+            return render_template(
+                "register.html",
+                error="Enter a valid emergency contact phone number (7 to 15 digits, optional +)."
+            )
+
+        if not contact_consent:
+
+            return render_template(
+                "register.html",
+                error="Please confirm that your emergency contact has agreed to be listed."
+            )
+
         # ------------------------------------------
         # CREATE USER
         # ------------------------------------------
@@ -276,7 +335,10 @@ def register():
             full_name,
             username,
             email,
-            password
+            password,
+            emergency_contact_name,
+            emergency_contact_relationship,
+            normalized_contact_phone
         )
 
         if not created:

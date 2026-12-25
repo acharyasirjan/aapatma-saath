@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -123,7 +122,8 @@
             color: #374151;
         }
 
-        input {
+        input,
+        select {
             width: 100%;
             padding: 13px 14px;
             border: 1px solid #d1d5db;
@@ -133,7 +133,8 @@
             transition: 0.2s;
         }
 
-        input:focus {
+        input:focus,
+        select:focus {
             border-color: #087ea4;
             box-shadow: 0 0 0 3px rgba(8, 126, 164, 0.10);
         }
@@ -142,40 +143,36 @@
             color: #9ca3af;
         }
 
-        /* PASSWORD FIELD */
-
-        .password-wrapper {
-            position: relative;
-            width: 100%;
+        select {
+            padding: 13px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+            color: #374151;
         }
 
-        .password-wrapper input {
-            width: 100%;
-            padding-right: 48px;
+        .section-heading {
+            margin: 26px 0 14px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #12343b;
+            font-size: 17px;
         }
 
-        .toggle-password {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: none;
-            background: transparent;
-            cursor: pointer;
+        .consent-row {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6b7280;
-            padding: 5px;
+            align-items: flex-start;
+            gap: 9px;
+            margin: 12px 0 18px;
+            color: #4b5563;
+            font-size: 12px;
+            line-height: 1.5;
         }
 
-        .toggle-password:hover {
-            color: #087ea4;
-        }
-
-        .toggle-password svg {
-            width: 21px;
-            height: 21px;
+        .consent-row input {
+            width: auto;
+            margin-top: 2px;
         }
 
         .password-note {
@@ -275,12 +272,9 @@
             }
         }
     </style>
-
 </head>
 
 <body>
-
-    <!-- NAVIGATION -->
 
     <nav class="navbar">
 
@@ -297,9 +291,6 @@
 
     </nav>
 
-
-    <!-- REGISTRATION PAGE -->
-
     <main class="page">
 
         <div class="register-card">
@@ -314,29 +305,16 @@
                 Register to use Aapatma Saath emergency services.
             </p>
 
-
-            <!-- ERROR MESSAGE -->
-
             {% if error %}
-
                 <div class="error">
                     ❌ {{ error }}
                 </div>
-
             {% endif %}
-
-
-            <!-- REGISTRATION FORM -->
 
             <form method="POST" action="/register">
 
-                <!-- FULL NAME -->
-
                 <div class="form-group">
-
-                    <label for="full_name">
-                        Full Name
-                    </label>
+                    <label for="full_name">Full Name</label>
 
                     <input
                         type="text"
@@ -345,17 +323,10 @@
                         placeholder="Enter your full name"
                         required
                     >
-
                 </div>
 
-
-                <!-- EMAIL -->
-
                 <div class="form-group">
-
-                    <label for="email">
-                        Email Address
-                    </label>
+                    <label for="email">Email Address</label>
 
                     <input
                         type="email"
@@ -364,17 +335,10 @@
                         placeholder="Enter your email address"
                         required
                     >
-
                 </div>
 
-
-                <!-- USERNAME -->
-
                 <div class="form-group">
-
-                    <label for="username">
-                        Username
-                    </label>
+                    <label for="username">Username</label>
 
                     <input
                         type="text"
@@ -384,76 +348,87 @@
                         minlength="3"
                         required
                     >
-
                 </div>
 
-
-                <!-- PASSWORD WITH EYE ICON -->
-
                 <div class="form-group">
+                    <label for="password">Password</label>
 
-                    <label for="password">
-                        Password
-                    </label>
-
-                    <div class="password-wrapper">
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Create a password"
-                            minlength="6"
-                            autocomplete="new-password"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            id="togglePassword"
-                            onclick="togglePasswordVisibility()"
-                            aria-label="Show password"
-                            title="Show password"
-                        >
-
-                            <!-- EYE ICON -->
-
-                            <svg
-                                id="eyeIcon"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            >
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7z"
-                                />
-
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="3"
-                                />
-
-                            </svg>
-
-                        </button>
-
-                    </div>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required
+                    >
 
                     <div class="password-note">
                         Password must be at least 6 characters.
                     </div>
-
                 </div>
 
+                <h2 class="section-heading">Emergency Contact Details</h2>
 
-                <!-- REGISTER BUTTON -->
+                <p class="password-note" style="margin: -5px 0 15px;">
+                    Add someone we may contact if you report an emergency.
+                </p>
+
+                <div class="form-group">
+                    <label for="emergency_contact_name">Contact Person's Full Name</label>
+                    <input
+                        type="text"
+                        id="emergency_contact_name"
+                        name="emergency_contact_name"
+                        placeholder="Enter contact person's name"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency_contact_relationship">Relationship</label>
+                    <select
+                        id="emergency_contact_relationship"
+                        name="emergency_contact_relationship"
+                        required
+                    >
+                        <option value="">Select relationship</option>
+                        <option>Father</option>
+                        <option>Mother</option>
+                        <option>Brother</option>
+                        <option>Sister</option>
+                        <option>Spouse</option>
+                        <option>Son</option>
+                        <option>Daughter</option>
+                        <option>Friend</option>
+                        <option>Relative</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency_contact_phone">Contact Phone Number</label>
+                    <input
+                        type="tel"
+                        id="emergency_contact_phone"
+                        name="emergency_contact_phone"
+                        placeholder="e.g. 98XXXXXXXX or +97798XXXXXXXX"
+                        inputmode="tel"
+                        maxlength="20"
+                        required
+                    >
+                </div>
+
+                <label class="consent-row" for="contact_consent">
+                    <input
+                        type="checkbox"
+                        id="contact_consent"
+                        name="contact_consent"
+                        value="yes"
+                        required
+                    >
+                    <span>I confirm that this person knows about and agrees to being listed as my emergency contact.</span>
+                </label>
 
                 <button
                     type="submit"
@@ -463,9 +438,6 @@
                 </button>
 
             </form>
-
-
-            <!-- LOGIN LINK -->
 
             <div class="login-box">
 
@@ -482,9 +454,6 @@
 
             </div>
 
-
-            <!-- BACK HOME -->
-
             <a
                 href="/"
                 class="back-home"
@@ -496,112 +465,9 @@
 
     </main>
 
-
-    <!-- FOOTER -->
-
     <footer>
         © 2026 Aapatma Saath | Emergency Reporting System
     </footer>
 
-
-    <!-- PASSWORD VISIBILITY JAVASCRIPT -->
-
-    <script>
-
-        function togglePasswordVisibility() {
-
-            const passwordInput =
-                document.getElementById("password");
-
-            const toggleButton =
-                document.getElementById("togglePassword");
-
-            const eyeIcon =
-                document.getElementById("eyeIcon");
-
-
-            if (passwordInput.type === "password") {
-
-                // SHOW PASSWORD
-
-                passwordInput.type = "text";
-
-                toggleButton.setAttribute(
-                    "aria-label",
-                    "Hide password"
-                );
-
-                toggleButton.setAttribute(
-                    "title",
-                    "Hide password"
-                );
-
-                // Change eye icon to crossed eye
-
-                eyeIcon.innerHTML = `
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M3 3l18 18"
-                    />
-
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M10.58 10.59a2 2 0 002.83 2.83"
-                    />
-
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M9.88 5.09A10.9 10.9 0 0112 4.75c6.25 0 9.75 7.25 9.75 7.25a17.4 17.4 0 01-3.1 3.8"
-                    />
-
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M6.61 6.61A17.5 17.5 0 002.25 12s3.5 7.25 9.75 7.25a10.8 10.8 0 005.39-1.4"
-                    />
-                `;
-
-            } else {
-
-                // HIDE PASSWORD
-
-                passwordInput.type = "password";
-
-                toggleButton.setAttribute(
-                    "aria-label",
-                    "Show password"
-                );
-
-                toggleButton.setAttribute(
-                    "title",
-                    "Show password"
-                );
-
-                // Restore normal eye icon
-
-                eyeIcon.innerHTML = `
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7z"
-                    />
-
-                    <circle
-                        cx="12"
-                        cy="12"
-                        r="3"
-                    />
-                `;
-
-            }
-
-        }
-
-    </script>
-
 </body>
-
 </html>
