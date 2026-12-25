@@ -8,8 +8,10 @@ DATABASE = "data/users.db"
 
 def get_connection():
     os.makedirs(os.path.dirname(DATABASE), exist_ok=True)
+
     connection = sqlite3.connect(DATABASE)
     connection.row_factory = sqlite3.Row
+
     return connection
 
 
@@ -27,9 +29,11 @@ def initialize_database():
         )
     """)
 
-    # Safe, additive migration for existing accounts.
+    # Preserve existing emergency contact information
     existing_columns = {
-        row[1] for row in connection.execute("PRAGMA table_info(users)").fetchall()
+        row[1] for row in connection.execute(
+            "PRAGMA table_info(users)"
+        ).fetchall()
     }
 
     new_columns = {
@@ -43,6 +47,20 @@ def initialize_database():
             connection.execute(
                 f"ALTER TABLE users ADD COLUMN {column_name} {column_type}"
             )
+
+    # Notifications
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS notifications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            recipient_type TEXT NOT NULL,
+            recipient_user_id INTEGER,
+            report_id TEXT,
+            title TEXT NOT NULL,
+            message TEXT NOT NULL,
+            is_read INTEGER NOT NULL DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
 
     connection.commit()
     connection.close()

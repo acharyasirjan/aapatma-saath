@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,6 +41,12 @@
             opacity: 0.9;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
         .logout {
             background: white;
             color: #a50000;
@@ -51,6 +58,119 @@
 
         .logout:hover {
             background: #eeeeee;
+        }
+
+        /* NOTIFICATION BUTTON */
+
+        .notification-button {
+            position: relative;
+            background: white;
+            color: #a50000;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffcc00;
+            color: #222;
+            border-radius: 50%;
+            min-width: 21px;
+            height: 21px;
+            font-size: 12px;
+            font-weight: bold;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* NOTIFICATION PANEL */
+
+        .notification-panel {
+            display: none;
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        .notification-panel.active {
+            display: block;
+        }
+
+        .notification-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .notification-heading h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .close-notifications {
+            background: #eee;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .notification-item {
+            padding: 14px;
+            border: 1px solid #eee;
+            border-left: 4px solid #a50000;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: #fffafa;
+        }
+
+        .notification-item.read {
+            border-left-color: #aaa;
+            background: #f8f8f8;
+        }
+
+        .notification-item h3 {
+            margin: 0 0 7px;
+            font-size: 15px;
+        }
+
+        .notification-item p {
+            margin: 0 0 8px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .notification-date {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .mark-read {
+            background: #a50000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 11px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .notification-empty {
+            text-align: center;
+            padding: 20px;
+            color: #777;
         }
 
         /* MAIN */
@@ -311,8 +431,6 @@
             color: #777;
         }
 
-        /* HIDDEN SEARCH RESULTS */
-
         .hidden-report {
             display: none !important;
         }
@@ -329,7 +447,6 @@
         /* RESPONSIVE */
 
         @media (max-width: 900px) {
-
             .stats {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -344,10 +461,13 @@
         }
 
         @media (max-width: 600px) {
-
             .header {
                 flex-direction: column;
                 text-align: center;
+            }
+
+            .header-actions {
+                justify-content: center;
             }
 
             .stats {
@@ -384,14 +504,55 @@
             <p>Emergency Report Management Dashboard</p>
         </div>
 
-        <a href="{{ url_for('logout') }}" class="logout">
-            Logout
-        </a>
+        <div class="header-actions">
+
+            <button
+                type="button"
+                class="notification-button"
+                onclick="toggleNotifications()"
+                aria-label="Notifications"
+            >
+                🔔
+                <span id="notificationBadge" class="notification-badge">0</span>
+            </button>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                Logout
+            </a>
+
+        </div>
 
     </div>
 
 
     <div class="container">
+
+        <!-- NOTIFICATIONS -->
+
+        <div id="notificationPanel" class="notification-panel">
+
+            <div class="notification-heading">
+
+                <h2>🔔 Notifications</h2>
+
+                <button
+                    type="button"
+                    class="close-notifications"
+                    onclick="toggleNotifications()"
+                >
+                    Close
+                </button>
+
+            </div>
+
+            <div id="notificationList">
+                <div class="notification-empty">
+                    Loading notifications...
+                </div>
+            </div>
+
+        </div>
+
 
         <!-- STATISTICS -->
 
@@ -448,40 +609,17 @@
                     onchange="filterReports()"
                 >
 
-                    <option value="all">
-                        All Emergency Types
-                    </option>
-
-                    <option value="Accident">
-                        Accident
-                    </option>
-
-                    <option value="Fire">
-                        Fire
-                    </option>
-
-                    <option value="Snake Bite">
-                        Snake Bite
-                    </option>
-
-                    <option value="Medical Emergency">
-                        Medical Emergency
-                    </option>
-
-                    <option value="Natural Disaster">
-                        Natural Disaster
-                    </option>
-
-                    <option value="Other Emergency">
-                        Other Emergency
-                    </option>
+                    <option value="all">All Emergency Types</option>
+                    <option value="Accident">Accident</option>
+                    <option value="Fire">Fire</option>
+                    <option value="Snake Bite">Snake Bite</option>
+                    <option value="Medical Emergency">Medical Emergency</option>
+                    <option value="Natural Disaster">Natural Disaster</option>
+                    <option value="Other Emergency">Other Emergency</option>
 
                 </select>
 
-                <button
-                    class="clear-button"
-                    onclick="clearFilters()"
-                >
+                <button class="clear-button" onclick="clearFilters()">
                     Clear
                 </button>
 
@@ -597,7 +735,6 @@
                         <div class="description">
 
                             <strong>Description</strong>
-
                             <br>
 
                             {{ report.description or "No description provided." }}
@@ -612,7 +749,6 @@
                             <div class="photo-section">
 
                                 <strong>📷 Evidence Photo</strong>
-
                                 <br>
 
                                 <img
@@ -634,42 +770,28 @@
                                 method="POST"
                             >
 
-                                <label>
-                                    Update Status:
-                                </label>
+                                <label>Update Status:</label>
 
-                                <select
-                                    name="status"
-                                    class="status-select"
-                                >
+                                <select name="status" class="status-select">
 
-                                    <option
-                                        value="Pending"
-                                        {% if report.status == "Pending" %}selected{% endif %}
-                                    >
+                                    <option value="Pending"
+                                        {% if report.status == "Pending" %}selected{% endif %}>
                                         🟡 Pending
                                     </option>
 
-                                    <option
-                                        value="In Progress"
-                                        {% if report.status == "In Progress" %}selected{% endif %}
-                                    >
+                                    <option value="In Progress"
+                                        {% if report.status == "In Progress" %}selected{% endif %}>
                                         🔵 In Progress
                                     </option>
 
-                                    <option
-                                        value="Resolved"
-                                        {% if report.status == "Resolved" %}selected{% endif %}
-                                    >
+                                    <option value="Resolved"
+                                        {% if report.status == "Resolved" %}selected{% endif %}>
                                         🟢 Resolved
                                     </option>
 
                                 </select>
 
-                                <button
-                                    type="submit"
-                                    class="update-button"
-                                >
+                                <button type="submit" class="update-button">
                                     Update Status
                                 </button>
 
@@ -747,20 +869,11 @@
 
             reports.forEach(function(report) {
 
-                const reportId =
-                    report.dataset.reportId;
-
-                const name =
-                    report.dataset.name;
-
-                const phone =
-                    report.dataset.phone;
-
-                const location =
-                    report.dataset.location;
-
-                const emergencyType =
-                    report.dataset.type;
+                const reportId = report.dataset.reportId;
+                const name = report.dataset.name;
+                const phone = report.dataset.phone;
+                const location = report.dataset.location;
+                const emergencyType = report.dataset.type;
 
                 const matchesSearch =
                     reportId.includes(search) ||
@@ -774,17 +887,12 @@
 
                 if (matchesSearch && matchesType) {
 
-                    report.classList.remove(
-                        "hidden-report"
-                    );
-
+                    report.classList.remove("hidden-report");
                     visibleCount++;
 
                 } else {
 
-                    report.classList.add(
-                        "hidden-report"
-                    );
+                    report.classList.add("hidden-report");
 
                 }
 
@@ -794,39 +902,242 @@
                 "visibleCount"
             ).textContent = visibleCount;
 
-            const noResult =
-                document.getElementById(
-                    "noSearchResult"
-                );
-
-            if (visibleCount === 0) {
-
-                noResult.style.display = "block";
-
-            } else {
-
-                noResult.style.display = "none";
-
-            }
+            document.getElementById(
+                "noSearchResult"
+            ).style.display =
+                visibleCount === 0 ? "block" : "none";
 
         }
 
 
         function clearFilters() {
 
-            document.getElementById(
-                "searchInput"
-            ).value = "";
-
-            document.getElementById(
-                "typeFilter"
-            ).value = "all";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("typeFilter").value = "all";
 
             filterReports();
 
         }
 
+
+        // ======================================
+        // NOTIFICATION SYSTEM
+        // ======================================
+
+        let lastNotificationId = 0;
+        let firstNotificationCheck = true;
+
+
+        function toggleNotifications() {
+
+            const panel = document.getElementById(
+                "notificationPanel"
+            );
+
+            panel.classList.toggle("active");
+
+        }
+
+
+        function updateNotificationBadge(count) {
+
+            const badge = document.getElementById(
+                "notificationBadge"
+            );
+
+            if (count > 0) {
+
+                badge.style.display = "flex";
+
+                badge.textContent =
+                    count > 99 ? "99+" : count;
+
+            } else {
+
+                badge.style.display = "none";
+
+            }
+
+        }
+
+
+        function displayNotifications(notifications) {
+
+            const list = document.getElementById(
+                "notificationList"
+            );
+
+            list.replaceChildren();
+
+            if (!notifications || notifications.length === 0) {
+
+                const empty = document.createElement("div");
+
+                empty.className = "notification-empty";
+                empty.textContent = "No notifications available.";
+
+                list.appendChild(empty);
+
+                return;
+
+            }
+
+            notifications.forEach(function(item) {
+
+                const card = document.createElement("div");
+
+                card.className = "notification-item";
+
+                if (item.is_read) {
+                    card.classList.add("read");
+                }
+
+                const title = document.createElement("h3");
+                title.textContent = item.title;
+
+                const message = document.createElement("p");
+                message.textContent = item.message;
+
+                const date = document.createElement("div");
+                date.className = "notification-date";
+                date.textContent = item.created_at;
+
+                card.appendChild(title);
+                card.appendChild(message);
+                card.appendChild(date);
+
+                if (!item.is_read) {
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+                    button.className = "mark-read";
+                    button.textContent = "Mark as Read";
+
+                    button.addEventListener("click", function() {
+                        markNotificationRead(item.id);
+                    });
+
+                    card.appendChild(button);
+
+                } else {
+
+                    const readLabel = document.createElement("small");
+
+                    readLabel.textContent = "✓ Read";
+                    readLabel.style.color = "green";
+
+                    card.appendChild(readLabel);
+
+                }
+
+                list.appendChild(card);
+
+            });
+
+        }
+
+
+        async function loadNotifications() {
+
+            try {
+
+                const response = await fetch(
+                    "/api/admin/notifications",
+                    {
+                        cache: "no-store"
+                    }
+                );
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                const notifications = data.notifications || [];
+
+                updateNotificationBadge(
+                    data.unread_count || 0
+                );
+
+                let highestId = lastNotificationId;
+
+                notifications.forEach(function(item) {
+
+                    const id = Number(item.id);
+
+                    if (id > highestId) {
+                        highestId = id;
+                    }
+
+                });
+
+                if (firstNotificationCheck) {
+
+                    lastNotificationId = highestId;
+                    firstNotificationCheck = false;
+
+                } else if (highestId > lastNotificationId) {
+
+                    lastNotificationId = highestId;
+
+                    // Refresh dashboard when a new report arrives.
+                    window.location.reload();
+
+                    return;
+
+                }
+
+                displayNotifications(notifications);
+
+            } catch (error) {
+
+                console.error(
+                    "Notification loading error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        async function markNotificationRead(id) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/notifications/" + id + "/read",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (response.ok) {
+                    loadNotifications();
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Could not mark notification as read:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // Check notifications every 5 seconds.
+
+        loadNotifications();
+
+        setInterval(loadNotifications, 5000);
+
     </script>
 
 </body>
 </html>
+```

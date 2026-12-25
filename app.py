@@ -6,7 +6,8 @@ from flask import (
     url_for,
     session,
     send_from_directory,
-    Response
+    Response,
+    jsonify
 )
 
 import os
@@ -143,6 +144,74 @@ def create_report_id():
     number = len(reports) + 1
 
     return f"AS-{number:06d}"
+
+
+# ==================================================
+# NOTIFICATION FUNCTIONS
+# ==================================================
+
+def add_notification(
+    recipient_type,
+    title,
+    message,
+    report_id=None,
+    recipient_user_id=None
+):
+
+    connection = sqlite3.connect(USER_DATABASE)
+
+    try:
+        connection.execute("""
+            INSERT INTO notifications (
+                recipient_type,
+                recipient_user_id,
+                report_id,
+                title,
+                message
+            )
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            recipient_type,
+            recipient_user_id,
+            report_id,
+            title,
+            message
+        ))
+        connection.commit()
+    finally:
+        connection.close()
+
+
+def get_notifications(recipient_type, user_id=None):
+
+    connection = sqlite3.connect(USER_DATABASE)
+    connection.row_factory = sqlite3.Row
+
+    try:
+        if recipient_type == "admin":
+            rows = connection.execute("""
+                SELECT * FROM notifications
+                WHERE recipient_type = 'admin'
+                ORDER BY id DESC
+                LIMIT 50
+            """).fetchall()
+        else:
+            rows = connection.execute("""
+                SELECT * FROM notifications
+                WHERE recipient_type = 'user'
+                AND recipient_user_id = ?
+                ORDER BY id DESC
+                LIMIT 50
+            """, (user_id,)).fetchall()
+
+        unread_count = sum(1 for row in rows if not row["is_read"])
+
+        return {
+            "notifications": [dict(row) for row in rows],
+            "unread_count": unread_count
+        }
+    finally:
+        connection.close()
 
 
 # ==================================================
@@ -749,6 +818,14 @@ def submit_report():
             </a>
             """, 500
 
+        # Notify the administrator about the new emergency report.
+        add_notification(
+            "admin",
+            "New Emergency Report",
+            f"{full_name} submitted a {emergency_type} report at {location}.",
+            report_id=report_id
+        )
+
         # ------------------------------------------
         # SUCCESS PAGE
         # ------------------------------------------
@@ -842,24 +919,91 @@ def update_status(report_id):
         new_status = "Pending"
 
     reports = load_reports()
+    updated_report = None
 
     for report in reports:
 
-        if report.get(
-            "report_id"
-        ) == report_id:
+        if report.get("report_id") == report_id:
+            old_status = report.get("status", "Pending")
 
-            report["status"] = new_status
+            if old_status != new_status:
+                report["status"] = new_status
+                updated_report = report
 
             break
 
-    save_reports(
-        reports
-    )
+    if updated_report is not None:
+        if save_reports(reports):
+            add_notification(
+                "user",
+                "Emergency Report Status Updated",
+                f"Your report {report_id} status changed to {new_status}.",
+                report_id=report_id,
+                recipient_user_id=updated_report.get("user_id")
+            )
+    else:
+        save_reports(reports)
 
     return redirect(
         url_for("admin")
     )
+
+
+# ==================================================
+# NOTIFICATION API ROUTES
+# ==================================================
+
+@app.route("/api/admin/notifications")
+def admin_notifications_api():
+
+    if not session.get("admin_logged_in"):
+        return jsonify({"error": "Unauthorized"}), 401
+
+    return jsonify(get_notifications("admin"))
+
+
+@app.route("/api/user/notifications")
+def user_notifications_api():
+
+    if not session.get("user_logged_in"):
+        return jsonify({"error": "Unauthorized"}), 401
+
+    return jsonify(get_notifications("user", session.get("user_id")))
+
+
+@app.route("/api/notifications/<int:notification_id>/read", methods=["POST"])
+def mark_notification_read(notification_id):
+
+    if session.get("admin_logged_in"):
+        recipient_type = "admin"
+        user_id = None
+    elif session.get("user_logged_in"):
+        recipient_type = "user"
+        user_id = session.get("user_id")
+    else:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    connection = sqlite3.connect(USER_DATABASE)
+
+    try:
+        if recipient_type == "admin":
+            cursor = connection.execute("""
+                UPDATE notifications
+                SET is_read = 1
+                WHERE id = ? AND recipient_type = 'admin'
+            """, (notification_id,))
+        else:
+            cursor = connection.execute("""
+                UPDATE notifications
+                SET is_read = 1
+                WHERE id = ? AND recipient_type = 'user'
+                AND recipient_user_id = ?
+            """, (notification_id, user_id))
+
+        connection.commit()
+        return jsonify({"success": cursor.rowcount > 0})
+    finally:
+        connection.close()
 
 
 # ==================================================
@@ -1053,6 +1197,6 @@ if __name__ == "__main__":
 
     app.run(
         host="0.0.0.0",
-        port=5000,
+        port=int(os.environ.get("PORT", 5000)),
         debug=True
     )

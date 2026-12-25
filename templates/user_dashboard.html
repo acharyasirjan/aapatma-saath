@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,102 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .notification-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .notification-button {
+            background: #ffffff;
+            color: #b00020;
+            border: 1px solid #b00020;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .notification-badge {
+            display: none;
+            background: #e00025;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 7px;
+            font-size: 11px;
+            margin-left: 4px;
+        }
+
+        .notification-panel {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 45px;
+            width: 320px;
+            max-width: 90vw;
+            background: white;
+            color: #222;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .notification-panel.show {
+            display: block;
+        }
+
+        .notification-heading {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+        }
+
+        .notification-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notification-item.unread {
+            background: #fff2f2;
+        }
+
+        .notification-item p {
+            margin: 6px 0;
+            font-size: 14px;
+        }
+
+        .notification-item small {
+            color: #777;
+        }
+
+        .mark-read-button {
+            background: #b00020;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 7px;
+        }
+
+        .empty-notifications {
+            padding: 15px;
+            text-align: center;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .notification-panel {
+                right: -80px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -22,6 +119,42 @@
             </div>
 
             <div>
+
+                <div class="notification-wrapper">
+
+                    <button
+                        type="button"
+                        class="notification-button"
+                        id="notificationButton">
+
+                        🔔 Notifications
+
+                        <span
+                            class="notification-badge"
+                            id="notificationBadge">
+                            0
+                        </span>
+
+                    </button>
+
+                    <div
+                        class="notification-panel"
+                        id="notificationPanel">
+
+                        <div class="notification-heading">
+                            Your Notifications
+                        </div>
+
+                        <div id="notificationList">
+                            <div class="empty-notifications">
+                                Loading notifications...
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
                 <a href="{{ url_for('report') }}">
                     Submit Emergency Report
                 </a>
@@ -29,6 +162,7 @@
                 <a href="{{ url_for('logout') }}">
                     Logout
                 </a>
+
             </div>
 
         </div>
@@ -108,5 +242,245 @@
 
     </div>
 
+
+    <script>
+
+        const notificationButton =
+            document.getElementById("notificationButton");
+
+        const notificationPanel =
+            document.getElementById("notificationPanel");
+
+        const notificationBadge =
+            document.getElementById("notificationBadge");
+
+        const notificationList =
+            document.getElementById("notificationList");
+
+        let highestNotificationId = 0;
+        let firstNotificationCheck = true;
+
+
+        notificationButton.addEventListener("click", function () {
+
+            notificationPanel.classList.toggle("show");
+
+            loadNotifications();
+
+        });
+
+
+        async function loadNotifications() {
+
+            try {
+
+                const response = await fetch(
+                    "/api/user/notifications",
+                    {
+                        method: "GET",
+                        cache: "no-store"
+                    }
+                );
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const data = await response.json();
+
+                const notifications = data.notifications || [];
+
+                const unreadCount = data.unread_count || 0;
+
+                notificationBadge.textContent = unreadCount;
+
+                notificationBadge.style.display =
+                    unreadCount > 0 ? "inline-block" : "none";
+
+
+                let currentHighestId = highestNotificationId;
+
+                notifications.forEach(function (notification) {
+
+                    const notificationId =
+                        Number(notification.id);
+
+                    if (notificationId > currentHighestId) {
+                        currentHighestId = notificationId;
+                    }
+
+                });
+
+
+                if (firstNotificationCheck) {
+
+                    highestNotificationId = currentHighestId;
+
+                    firstNotificationCheck = false;
+
+                } else if (
+                    currentHighestId > highestNotificationId
+                ) {
+
+                    highestNotificationId = currentHighestId;
+
+                    // Refresh dashboard to display updated report status.
+                    window.location.reload();
+
+                    return;
+
+                }
+
+
+                notificationList.replaceChildren();
+
+
+                if (notifications.length === 0) {
+
+                    const emptyMessage =
+                        document.createElement("div");
+
+                    emptyMessage.className =
+                        "empty-notifications";
+
+                    emptyMessage.textContent =
+                        "You have no notifications yet.";
+
+                    notificationList.appendChild(emptyMessage);
+
+                    return;
+
+                }
+
+
+                notifications.forEach(function (notification) {
+
+                    const item =
+                        document.createElement("div");
+
+                    item.className = "notification-item";
+
+                    if (!notification.is_read) {
+                        item.classList.add("unread");
+                    }
+
+
+                    const title =
+                        document.createElement("strong");
+
+                    title.textContent = notification.title;
+
+
+                    const message =
+                        document.createElement("p");
+
+                    message.textContent = notification.message;
+
+
+                    const date =
+                        document.createElement("small");
+
+                    date.textContent = notification.created_at;
+
+
+                    item.appendChild(title);
+                    item.appendChild(message);
+                    item.appendChild(date);
+
+
+                    if (!notification.is_read) {
+
+                        const markReadButton =
+                            document.createElement("button");
+
+                        markReadButton.className =
+                            "mark-read-button";
+
+                        markReadButton.textContent =
+                            "Mark as Read";
+
+                        markReadButton.addEventListener(
+                            "click",
+                            function () {
+
+                                markAsRead(notification.id);
+
+                            }
+                        );
+
+                        item.appendChild(markReadButton);
+
+                    }
+
+
+                    notificationList.appendChild(item);
+
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Notification error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        async function markAsRead(notificationId) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/notifications/" +
+                    notificationId +
+                    "/read",
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (response.ok) {
+
+                    loadNotifications();
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Unable to mark notification as read:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // Check for new notifications every 5 seconds.
+        loadNotifications();
+
+        setInterval(loadNotifications, 5000);
+
+
+        // Close notification panel when clicking outside.
+        document.addEventListener("click", function (event) {
+
+            if (
+                !event.target.closest(".notification-wrapper")
+            ) {
+
+                notificationPanel.classList.remove("show");
+
+            }
+
+        });
+
+    </script>
+
 </body>
 </html>
+```
