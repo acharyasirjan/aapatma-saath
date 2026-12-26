@@ -3,447 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Aapatma Saath | Emergency Reporting</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <meta name="description" content="Aapatma Saath is a digital platform for submitting emergency reports and sharing incident details and location information.">
+    <meta name="theme-color" content="#a50000">
+    <title>Aapatma Saath | Emergency Reporting Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- MAIN NAVIGATION -->
     <header class="navbar">
-
-        <div class="logo">
-            🚨 Aapatma Saath
-        </div>
-
-        <nav>
+        <div class="logo">🚨 Aapatma Saath</div>
+        <nav aria-label="Main navigation">
             <a href="#home">Home</a>
-            <a href="#emergency">Emergency</a>
+            <a href="#emergency">Emergencies</a>
             <a href="#how-it-works">How It Works</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
             <a href="/login" class="login-btn">Login</a>
         </nav>
-
     </header>
 
-
     <!-- HERO -->
-    <section id="home" class="hero">
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="small-title">EMERGENCY REPORTING PLATFORM</p>
+                <h1>Report an Emergency.<br><span>Make Information Reach Faster.</span></h1>
+                <p class="hero-text">
+                    Aapatma Saath provides a simple digital way to report accidents,
+                    fires, medical emergencies and other incidents with important
+                    details and location information.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/report" class="btn primary">🚨 Report an Emergency</a>
+                    <a href="#how-it-works" class="btn secondary">Learn How It Works</a>
+                </div>
+            </div>
+        </section>
 
-        <div class="hero-content">
+        <!-- QUICK REPORT BANNER -->
+        <section class="emergency-help" aria-label="Quick emergency reporting">
+            <div class="help-icon">🚑</div>
+            <div>
+                <h2>Need to Report an Emergency?</h2>
+                <p>Submit the incident type, relevant details and available location information.</p>
+            </div>
+            <a href="/report" class="btn primary">Report Now →</a>
+        </section>
 
-            <p class="small-title">
-                24/7 EMERGENCY REPORTING
-            </p>
-
-            <h1>
-                Report an Emergency.
-                <span>Get Help Faster.</span>
-            </h1>
-
-            <p class="hero-text">
-                Aapatma Saath is a digital emergency reporting platform
-                that helps people report accidents, fire, medical
-                emergencies and other incidents quickly.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#emergency" class="btn primary">
-                    🚨 Report Emergency
-                </a>
-
-                <a href="#how-it-works" class="btn secondary">
-                    Learn How It Works
-                </a>
-
+        <!-- EMERGENCY CATEGORIES -->
+        <section id="emergency" class="section">
+            <div class="section-heading">
+                <p class="small-title">EMERGENCY CATEGORIES</p>
+                <h2>What Happened?</h2>
+                <p>Select the category that best describes the incident you want to report.</p>
             </div>
 
-        </div>
+            <div class="emergency-grid">
+                <article class="emergency-card">
+                    <div class="card-icon">🚗</div>
+                    <h3>Accident</h3>
+                    <p>Report road accidents and other incident-related emergencies.</p>
+                    <a href="/report?type=Accident" class="report-link">Report Accident →</a>
+                </article>
 
-    </section>
+                <article class="emergency-card">
+                    <div class="card-icon">🔥</div>
+                    <h3>Fire</h3>
+                    <p>Share information about fires and potentially dangerous situations.</p>
+                    <a href="/report?type=Fire" class="report-link">Report Fire →</a>
+                </article>
 
+                <article class="emergency-card">
+                    <div class="card-icon">🐍</div>
+                    <h3>Snake Bite</h3>
+                    <p>Submit details about a snake bite incident and its location.</p>
+                    <a href="/report?type=Snake%20Bite" class="report-link">Report Snake Bite →</a>
+                </article>
 
-    <!-- EMERGENCY INTRO -->
-    <section class="emergency-help">
+                <article class="emergency-card">
+                    <div class="card-icon">🏥</div>
+                    <h3>Medical Emergency</h3>
+                    <p>Report urgent medical situations with the available incident details.</p>
+                    <a href="/report?type=Medical%20Emergency" class="report-link">Report Medical Emergency →</a>
+                </article>
 
-        <div class="help-icon">
-            🚑
-        </div>
+                <article class="emergency-card">
+                    <div class="card-icon">🌊</div>
+                    <h3>Natural Disaster</h3>
+                    <p>Report floods, landslides and other natural-disaster incidents.</p>
+                    <a href="/report?type=Natural%20Disaster" class="report-link">Report Disaster →</a>
+                </article>
 
-        <div>
-            <p class="small-title">NEED EMERGENCY HELP?</p>
+                <article class="emergency-card">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Other Emergency</h3>
+                    <p>Report an emergency that does not fit the categories listed above.</p>
+                    <a href="/report?type=Other%20Emergency" class="report-link">Report Other →</a>
+                </article>
+            </div>
+        </section>
 
-            <h2>
-                Report an Emergency Quickly
-            </h2>
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="section light-section">
+            <div class="section-heading">
+                <p class="small-title">SIMPLE PROCESS</p>
+                <h2>How Aapatma Saath Works</h2>
+                <p>A clear reporting process helps users submit essential incident information.</p>
+            </div>
 
+            <div class="steps">
+                <article class="step">
+                    <div class="step-number">01</div>
+                    <h3>Select Emergency</h3>
+                    <p>Choose the category that best matches the incident.</p>
+                </article>
+                <article class="step">
+                    <div class="step-number">02</div>
+                    <h3>Provide Details</h3>
+                    <p>Enter the important information requested in the report form.</p>
+                </article>
+                <article class="step">
+                    <div class="step-number">03</div>
+                    <h3>Share Location</h3>
+                    <p>Provide the incident location to make the report more informative.</p>
+                </article>
+                <article class="step">
+                    <div class="step-number">04</div>
+                    <h3>Submit Report</h3>
+                    <p>Submit the report so it can be viewed through the platform.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section about-section">
+            <div class="about-content">
+                <p class="small-title">ABOUT AAPATMA SAATH</p>
+                <h2>Technology for Better Emergency Communication</h2>
+                <p>
+                    Aapatma Saath is an emergency reporting and assistance platform
+                    designed to make incident reporting more accessible through a
+                    digital system.
+                </p>
+                <p>
+                    Users can choose an emergency category, provide incident details
+                    and share location information. Submitted reports can be managed
+                    through the platform's reporting interface.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact-section">
+            <p class="small-title">CONTACT</p>
+            <h2>Get in Touch</h2>
             <p>
-                Report an emergency with important details
-                and location information.
+                For questions about the Aapatma Saath platform, contact the support
+                address below.
             </p>
-        </div>
-
-        <a href="#emergency" class="btn primary">
-            Report Now
-        </a>
-
-    </section>
-
-
-    <!-- EMERGENCY SERVICES -->
-    <section id="emergency" class="section">
-
-        <div class="section-heading">
-
-            <p class="small-title">
-                EMERGENCY SERVICES
-            </p>
-
-            <h2>
-                What happened?
-            </h2>
-
-            <p>
-                Select the type of emergency you want to report.
-            </p>
-
-        </div>
-
-
-        <div class="emergency-grid">
-
-            <!-- Accident -->
-            <div class="emergency-card">
-
-                <div class="card-icon">
-                    🚗
-                </div>
-
-                <h3>Accident</h3>
-
-                <p>
-                    Report road accidents and other incidents.
-                </p>
-
-                <a href="/report?type=Accident" class="report-link">
-                    Report →
-                </a>
-
-                <a href="tel:100" class="call-link">
-                    📞 Call Help
-                </a>
-
+            <div class="contact-info">
+                <p>📧 Email: support@aapatmasaath.com</p>
             </div>
-
-
-            <!-- Fire -->
-            <div class="emergency-card">
-
-                <div class="card-icon">
-                    🔥
-                </div>
-
-                <h3>Fire</h3>
-
-                <p>
-                    Report fire incidents and dangerous situations.
-                </p>
-
-                <a href="/report?type=Fire" class="report-link">
-                    Report →
-                </a>
-
-                <a href="tel:101" class="call-link">
-                    📞 Call Fire
-                </a>
-
-            </div>
-
-
-            <!-- Snake Bite -->
-            <div class="emergency-card">
-
-                <div class="card-icon">
-                    🐍
-                </div>
-
-                <h3>Snake Bite</h3>
-
-                <p>
-                    Quickly report snake bite emergencies.
-                </p>
-
-                <a href="/report?type=Snake%20Bite" class="report-link">
-                    Report →
-                </a>
-
-                <a href="tel:102" class="call-link">
-                    📞 Medical Help
-                </a>
-
-            </div>
-
-
-            <!-- Medical -->
-            <div class="emergency-card">
-
-                <div class="card-icon">
-                    🏥
-                </div>
-
-                <h3>Medical Emergency</h3>
-
-                <p>
-                    Report urgent medical emergencies.
-                </p>
-
-                <a href="/report?type=Medical%20Emergency"
-                   class="report-link">
-                    Report →
-                </a>
-
-                <a href="tel:102" class="call-link">
-                    📞 Call Ambulance
-                </a>
-
-            </div>
-
-
-            <!-- Natural Disaster -->
-            <div class="emergency-card">
-
-                <div class="card-icon">
-                    🌊
-                </div>
-
-                <h3>Natural Disaster</h3>
-
-                <p>
-                    Report floods, landslides and other disasters.
-                </p>
-
-                <a href="/report?type=Natural%20Disaster"
-                   class="report-link">
-                    Report →
-                </a>
-
-                <a href="tel:100" class="call-link">
-                    📞 Call Help
-                </a>
-
-            </div>
-
-
-            <!-- Other -->
-            <div class="emergency-card">
-
-                <div class="card-icon">
-                    ⚠️
-                </div>
-
-                <h3>Other Emergency</h3>
-
-                <p>
-                    Report an emergency not listed above.
-                </p>
-
-                <a href="/report?type=Other%20Emergency"
-                   class="report-link">
-                    Report →
-                </a>
-
-                <a href="tel:100" class="call-link">
-                    📞 Call Help
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- HOW IT WORKS -->
-    <section id="how-it-works" class="section light-section">
-
-        <div class="section-heading">
-
-            <p class="small-title">
-                HOW IT WORKS
-            </p>
-
-            <h2>
-                Get Help in Simple Steps
-            </h2>
-
-            <p>
-                Aapatma Saath makes emergency reporting simple and fast.
-            </p>
-
-        </div>
-
-
-        <div class="steps">
-
-            <div class="step">
-
-                <div class="step-number">
-                    01
-                </div>
-
-                <h3>
-                    Select Emergency
-                </h3>
-
-                <p>
-                    Choose the emergency category that matches
-                    your situation.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">
-                    02
-                </div>
-
-                <h3>
-                    Provide Details
-                </h3>
-
-                <p>
-                    Enter important information about the incident.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">
-                    03
-                </div>
-
-                <h3>
-                    Share Location
-                </h3>
-
-                <p>
-                    Provide your location so responders can
-                    find you faster.
-                </p>
-
-            </div>
-
-
-            <div class="step">
-
-                <div class="step-number">
-                    04
-                </div>
-
-                <h3>
-                    Get Assistance
-                </h3>
-
-                <p>
-                    Your emergency report can then be processed
-                    for assistance.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT -->
-    <section id="about" class="section about-section">
-
-        <div class="about-content">
-
-            <p class="small-title">
-                ABOUT AAPATMA SAATH
-            </p>
-
-            <h2>
-                Technology for Faster Emergency Reporting
-            </h2>
-
-            <p>
-                Aapatma Saath is designed to make emergency
-                reporting easier, faster and more accessible
-                through a digital platform.
-            </p>
-
-            <p>
-                Users can select an emergency category,
-                provide incident details and share location
-                information to help communicate emergencies
-                more effectively.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT -->
-    <section id="contact" class="contact-section">
-
-        <p class="small-title">
-            CONTACT
-        </p>
-
-        <h2>
-            Need Assistance?
-        </h2>
-
-        <p>
-            Aapatma Saath is designed to support emergency
-            reporting and communication.
-        </p>
-
-        <div class="contact-info">
-
-            <p>
-                📧 Email:
-                support@aapatmasaath.com
-            </p>
-
-            <p>
-                📞 Emergency Support:
-                102
-            </p>
-
-        </div>
-
-    </section>
-
+        </section>
+    </main>
 
     <!-- FOOTER -->
     <footer>
-
-        <p>
-            © 2026 Aapatma Saath. All Rights Reserved.
-        </p>
-
-        <p>
-            Emergency Reporting & Assistance Platform
-        </p>
-
+        <p>© 2026 Aapatma Saath. All Rights Reserved.</p>
+        <p>Emergency Reporting &amp; Assistance Platform</p>
+        <p>For life-threatening emergencies, contact the appropriate local emergency service directly.</p>
     </footer>
 
-
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-
 </body>
 </html>
