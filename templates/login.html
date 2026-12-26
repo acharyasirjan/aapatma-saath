@@ -1,5 +1,4 @@
-```html
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,246 +14,194 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: Arial, sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #eaf7ff, #ffffff);
+            background: #f5f6f8;
             display: flex;
             flex-direction: column;
-            color: #1f2937;
         }
 
-        .navbar {
-            width: 100%;
-            background: white;
-            padding: 18px 7%;
+        nav {
+            background: #fff;
+            padding: 20px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #eee;
         }
 
         .logo {
-            font-size: 23px;
-            font-weight: 700;
-            color: #087ea4;
+            color: #b00020;
+            font-size: 21px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
         }
 
-        .nav-links {
-            display: flex;
-            gap: 25px;
-        }
-
-        .nav-links a {
+        nav a {
             text-decoration: none;
-            color: #374151;
-            font-size: 14px;
+            color: #333;
             font-weight: 600;
         }
 
-        .nav-links a:hover {
-            color: #087ea4;
-        }
-
-        .page {
+        .main {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 45px 20px;
+            padding: 40px 15px;
         }
 
-        .login-card {
+        .login-box {
+            background: #fff;
             width: 100%;
             max-width: 430px;
-            background: white;
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
-            border: 1px solid #e5eef3;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.07);
         }
 
         .icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 18px;
-            border-radius: 50%;
-            background: #e8f7fc;
+            width: 55px;
+            height: 55px;
+            background: #fff0f2;
+            color: #b00020;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
+            font-size: 26px;
+            margin-bottom: 22px;
         }
 
         h1 {
-            text-align: center;
-            font-size: 28px;
-            color: #12343b;
-            margin-bottom: 8px;
+            font-size: 29px;
+            color: #222;
+            margin-bottom: 10px;
         }
 
         .subtitle {
-            text-align: center;
-            color: #6b7280;
+            color: #777;
             font-size: 14px;
+            line-height: 1.6;
             margin-bottom: 28px;
-        }
-
-        .error {
-            background: #fff1f2;
-            color: #dc2626;
-            border: 1px solid #fecdd3;
-            border-radius: 8px;
-            padding: 11px;
-            margin-bottom: 18px;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
         }
 
         label {
             display: block;
-            margin-bottom: 7px;
             font-size: 14px;
             font-weight: 600;
-            color: #374151;
+            color: #333;
+            margin-bottom: 8px;
         }
 
         input {
             width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 9px;
-            font-size: 15px;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
             outline: none;
+            font-size: 15px;
+            margin-bottom: 20px;
             transition: 0.2s;
         }
 
         input:focus {
-            border-color: #087ea4;
-            box-shadow: 0 0 0 3px rgba(8, 126, 164, 0.10);
+            border-color: #b00020;
+            box-shadow: 0 0 0 3px rgba(176,0,32,0.08);
         }
-
-        /* PASSWORD SHOW/HIDE */
 
         .password-wrapper {
             position: relative;
-            width: 100%;
         }
 
         .password-wrapper input {
-            padding-right: 48px;
+            padding-right: 70px;
         }
 
         .toggle-password {
             position: absolute;
             right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
+            top: 13px;
             border: none;
-            background: transparent;
+            background: none;
+            color: #b00020;
+            font-weight: bold;
             cursor: pointer;
-            color: #6b7280;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 5px;
         }
 
-        .toggle-password:hover {
-            color: #087ea4;
-        }
-
-        .toggle-password svg {
-            width: 21px;
-            height: 21px;
-        }
-
-        .login-button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 9px;
-            background: #087ea4;
-            color: white;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .login-button:hover {
-            background: #066b8b;
-            transform: translateY(-1px);
-        }
-
-        .register-box {
-            margin-top: 22px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e7eb;
-            text-align: center;
-        }
-
-        .register-text {
-            color: #6b7280;
+        .error {
+            background: #fff0f0;
+            color: #b00020;
+            border: 1px solid #ffcaca;
+            padding: 12px;
+            border-radius: 7px;
             font-size: 14px;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
         }
 
-        .register-button {
-            display: block;
+        .login-btn {
             width: 100%;
-            padding: 11px;
-            border: 1px solid #087ea4;
-            border-radius: 9px;
-            color: #087ea4;
-            background: white;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 700;
+            background: #b00020;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
             transition: 0.2s;
         }
 
-        .register-button:hover {
-            background: #eaf7ff;
+        .login-btn:hover {
+            background: #8d0019;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .register a {
+            color: #b00020;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register a:hover {
+            text-decoration: underline;
         }
 
         .back-home {
-            display: block;
             text-align: center;
             margin-top: 22px;
-            text-decoration: none;
-            color: #087ea4;
-            font-size: 14px;
-            font-weight: 600;
         }
 
-        .back-home:hover {
-            text-decoration: underline;
+        .back-home a {
+            color: #777;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-home a:hover {
+            color: #b00020;
         }
 
         footer {
             text-align: center;
-            padding: 18px;
+            padding: 20px;
+            color: #888;
             font-size: 13px;
-            color: #6b7280;
-            background: white;
-            border-top: 1px solid #eef2f4;
         }
 
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 16px 20px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .login-card {
+        @media (max-width: 480px) {
+            .login-box {
                 padding: 28px 22px;
+            }
+
+            nav {
+                padding: 18px 5%;
             }
 
             h1 {
@@ -266,26 +213,18 @@
 
 <body>
 
-    <nav class="navbar">
-
-        <div class="logo">🚨 Aapatma Saath</div>
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/#emergency">Emergency</a>
-            <a href="/#how-it-works">How It Works</a>
-            <a href="/#about">About</a>
-        </div>
-
+    <nav>
+        <div class="logo">AAPATMA SAATH</div>
+        <a href="/">Home</a>
     </nav>
 
-    <main class="page">
+    <main class="main">
 
-        <div class="login-card">
+        <div class="login-box">
 
-            <div class="icon">🔐</div>
+            <div class="icon">&#128272;</div>
 
-            <h1>Login</h1>
+            <h1>Welcome Back</h1>
 
             <p class="subtitle">
                 Sign in to access your Aapatma Saath account.
@@ -293,138 +232,82 @@
 
             {% if error %}
                 <div class="error">
-                    ❌ {{ error }}
+                    {{ error }}
                 </div>
             {% endif %}
 
             <form method="POST" action="/login">
 
-                <div class="form-group">
+                <label for="username">Username</label>
 
-                    <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autocomplete="username"
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
 
                     <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Enter your username"
-                        autocomplete="username"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
                         required
+                        autocomplete="current-password"
                     >
 
-                </div>
-
-                <div class="form-group">
-
-                    <label for="password">Password</label>
-
-                    <div class="password-wrapper">
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            autocomplete="current-password"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="toggle-password"
-                            id="togglePassword"
-                            aria-label="Show password"
-                            title="Show password"
-                        >
-
-                            <!-- Eye icon -->
-                            <svg id="eyeIcon"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                stroke-width="2">
-
-                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-
-                                <circle cx="12" cy="12" r="3"/>
-
-                            </svg>
-
-                        </button>
-
-                    </div>
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="toggleButton"
+                        onclick="togglePassword()">
+                        SHOW
+                    </button>
 
                 </div>
 
-                <button type="submit" class="login-button">
-                    🔐 Login
+                <button type="submit" class="login-btn">
+                    Login to Account
                 </button>
 
             </form>
 
-            <div class="register-box">
-
-                <p class="register-text">
-                    Don't have an account?
-                </p>
-
-                <a href="/register" class="register-button">
-                    Create an Account
-                </a>
-
+            <div class="register">
+                Don't have an account?
+                <a href="/register">Create Account</a>
             </div>
 
-            <a href="/" class="back-home">
-                ← Back to Home
-            </a>
+            <div class="back-home">
+                <a href="/">&#8592; Back to Home</a>
+            </div>
 
         </div>
 
     </main>
 
     <footer>
-        © 2026 Aapatma Saath | Emergency Reporting System
+        &copy; 2026 Aapatma Saath | Emergency Reporting System
     </footer>
 
     <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.getElementById("toggleButton");
 
-        const passwordInput = document.getElementById("password");
-        const togglePassword = document.getElementById("togglePassword");
-        const eyeIcon = document.getElementById("eyeIcon");
-
-        togglePassword.addEventListener("click", function () {
-
-            if (passwordInput.type === "password") {
-
-                passwordInput.type = "text";
-
-                togglePassword.setAttribute("aria-label", "Hide password");
-                togglePassword.setAttribute("title", "Hide password");
-
-                eyeIcon.innerHTML = `
-                    <path d="M3 3L21 21"/>
-                    <path d="M10.5 10.5a2 2 0 0 0 3 3"/>
-                    <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a15.5 15.5 0 0 1-4 4.5"/>
-                    <path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.5 7 10 7a10 10 0 0 0 4-.8"/>
-                `;
-
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "HIDE";
             } else {
-
-                passwordInput.type = "password";
-
-                togglePassword.setAttribute("aria-label", "Show password");
-                togglePassword.setAttribute("title", "Show password");
-
-                eyeIcon.innerHTML = `
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                `;
-
+                password.type = "password";
+                button.textContent = "SHOW";
             }
-
-        });
-
+        }
     </script>
 
 </body>
