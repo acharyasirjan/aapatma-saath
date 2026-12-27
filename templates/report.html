@@ -1,175 +1,41 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Aapatma Saath - Emergency Report</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f8fb;
-            color: #17324d;
-        }
-
-        nav {
-            background: #8b0000;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.10);
-        }
-
-        h1 {
-            text-align: center;
-            color: #8b0000;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            margin-bottom: 30px;
-            color: #666;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-top: 18px;
-            margin-bottom: 7px;
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-
-        textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #8b0000;
-        }
-
-        .location-row {
-            display: flex;
-            gap: 10px;
-        }
-
-        .location-row input {
-            flex: 1;
-        }
-
-        .location-btn {
-            background: #17324d;
-            color: white;
-            border: none;
-            padding: 0 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .location-btn:hover {
-            background: #0e2438;
-        }
-
-        .submit-btn {
-            width: 100%;
-            margin-top: 30px;
-            padding: 15px;
-            background: #8b0000;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background: #650000;
-        }
-
-        .note {
-            font-size: 13px;
-            color: #777;
-            margin-top: 5px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, Helvetica, sans-serif; background: #f4f8fb; color: #17324d; }
+        nav { background: #8b0000; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { color: white; font-size: 24px; font-weight: bold; text-decoration: none; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
+        .container { max-width: 800px; margin: 30px auto; padding: 20px; }
+        .card { background: white; padding: 35px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.10); }
+        h1 { text-align: center; color: #8b0000; margin-bottom: 10px; }
+        .subtitle { text-align: center; margin-bottom: 20px; color: #666; }
+        .call-box { border: 2px solid #8b0000; border-radius: 10px; padding: 14px; text-align: center; }
+        .call-box p { font-weight: bold; margin-bottom: 10px; }
+        .call-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+        .call-buttons a { flex: 1 1 130px; padding: 14px 8px; background: #8b0000; color: white; border-radius: 8px; font-weight: bold; text-decoration: none; }
+        label { display: block; font-weight: bold; margin-top: 18px; margin-bottom: 7px; }
+        input, select, textarea { width: 100%; padding: 13px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+        textarea { min-height: 120px; resize: vertical; }
+        input:focus, select:focus, textarea:focus { outline: 3px solid #8b0000; outline-offset: 1px; }
+        .location-row { display: flex; gap: 10px; }
+        .location-row input { flex: 1; }
+        .location-btn { background: #17324d; color: white; border: none; padding: 0 15px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+        .submit-btn { width: 100%; margin-top: 30px; padding: 15px; background: #8b0000; color: white; border: none; border-radius: 8px; font-size: 17px; font-weight: bold; cursor: pointer; }
+        .submit-btn:disabled, .location-btn:disabled { opacity: 0.6; cursor: wait; }
+        .note { font-size: 13px; color: #666; margin-top: 6px; }
+        footer { text-align: center; padding: 25px; color: #666; }
         @media (max-width: 600px) {
-            nav {
-                gap: 15px;
-            }
-
-            nav a {
-                margin-left: 8px;
-                font-size: 14px;
-            }
-
-            .card {
-                padding: 22px;
-            }
-
-            .location-row {
-                flex-direction: column;
-            }
-
-            .location-btn {
-                padding: 12px;
-            }
+            nav { gap: 15px; }
+            nav a { margin-left: 8px; font-size: 14px; }
+            .card { padding: 22px; }
+            .location-row { flex-direction: column; }
+            .location-btn { padding: 12px; }
         }
     </style>
 </head>
@@ -177,227 +43,112 @@
 <body>
 
 <nav>
-    <a href="/" class="logo">🚨 Aapatma Saath</a>
-
+    <a href="/" class="logo">&#128680; Aapatma Saath</a>
     <div>
         <a href="/">Home</a>
         <a href="/#emergency">Emergency</a>
-        <a href="/#how-it-works">How It Works</a>
-        <a href="/#about">About</a>
-        <a href="/login">Login</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
     </div>
 </nav>
 
-
 <div class="container">
-
     <div class="card">
 
-        <h1>🚨 Emergency Report</h1>
+        <h1>&#128680; Emergency Report</h1>
+        <p class="subtitle">Provide the information below about the emergency.</p>
 
-        <p class="subtitle">
-            Provide the information below so that your emergency
-            can be processed quickly.
-        </p>
+        <div class="call-box">
+            <p>In danger? Call first. This form does not call emergency services.</p>
+            <div class="call-buttons">
+                <a href="tel:100">Police 100</a>
+                <a href="tel:101">Fire 101</a>
+                <a href="tel:102">Ambulance 102</a>
+            </div>
+        </div>
 
+        <form id="report-form" action="{{ url_for('submit_report') }}" method="POST" enctype="multipart/form-data">
 
-        <!-- IMPORTANT: THIS FORM CONNECTS TO FLASK -->
-        <form action="{{ url_for('submit_report') }}"
-              method="POST"
-              enctype="multipart/form-data">
+            <label for="full_name">Full Name *</label>
+            <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" autocomplete="name" required>
 
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required>
 
-            <!-- FULL NAME -->
-
-            <label for="full_name">
-                Full Name *
-            </label>
-
-            <input
-                type="text"
-                id="full_name"
-                name="full_name"
-                placeholder="Enter your full name"
-                required
-            >
-
-
-            <!-- PHONE -->
-
-            <label for="phone">
-                Phone Number *
-            </label>
-
-            <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="Enter your phone number"
-                required
-            >
-
-
-            <!-- EMERGENCY TYPE -->
-
-            <label for="emergency_type">
-                Emergency Type *
-            </label>
-
-            <select
-                id="emergency_type"
-                name="emergency_type"
-                required
-            >
-
-                <option value="">
-                    Select Emergency Type
-                </option>
-
-                <option value="Accident">
-                    🚗 Accident
-                </option>
-
-                <option value="Fire">
-                    🔥 Fire
-                </option>
-
-                <option value="Snake Bite">
-                    🐍 Snake Bite
-                </option>
-
-                <option value="Medical Emergency">
-                    🏥 Medical Emergency
-                </option>
-
-                <option value="Natural Disaster">
-                    🌪️ Natural Disaster
-                </option>
-
-                <option value="Other Emergency">
-                    🚨 Other Emergency
-                </option>
-
+            <label for="emergency_type">Emergency Type *</label>
+            <select id="emergency_type" name="emergency_type" required>
+                <option value="">Select Emergency Type</option>
+                {% for value, icon in [('Accident', '🚗'), ('Fire', '🔥'), ('Snake Bite', '🐍'), ('Medical Emergency', '🏥'), ('Natural Disaster', '🌪️'), ('Other Emergency', '🚨')] %}
+                <option value="{{ value }}" {% if emergency_type == value %}selected{% endif %}>{{ icon }} {{ value }}</option>
+                {% endfor %}
             </select>
 
-
-            <!-- LOCATION -->
-
-            <label for="location">
-                Emergency Location *
-            </label>
-
+            <label for="location">Emergency Location *</label>
             <div class="location-row">
-
-                <input
-                    type="text"
-                    id="location"
-                    name="location"
-                    placeholder="Enter emergency location"
-                    required
-                >
-
-                <button
-                    type="button"
-                    class="location-btn"
-                    onclick="getLocation()"
-                >
-                    📍 Use My Location
-                </button>
-
+                <input type="text" id="location" name="location" placeholder="Village, ward or nearby landmark" required>
+                <button type="button" class="location-btn" id="location-btn">&#128205; Use My Location</button>
             </div>
+            <p class="note" id="location-status" role="status">Use this only if you are at the emergency site. You can also type a landmark.</p>
 
+            <label for="description">Describe the Emergency</label>
+            <textarea id="description" name="description" placeholder="Describe what happened..."></textarea>
 
-            <!-- DESCRIPTION -->
+            <label for="photo">Upload Photo / Evidence</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+            <p class="note">Optional: You can upload a photo related to the emergency.</p>
 
-            <label for="description">
-                Describe the Emergency
-            </label>
-
-            <textarea
-                id="description"
-                name="description"
-                placeholder="Describe what happened..."
-            ></textarea>
-
-
-            <!-- PHOTO -->
-
-            <label for="photo">
-                Upload Photo / Evidence
-            </label>
-
-            <input
-                type="file"
-                id="photo"
-                name="photo"
-                accept="image/*"
-            >
-
-            <p class="note">
-                Optional: You can upload a photo related to the emergency.
-            </p>
-
-
-            <!-- SUBMIT -->
-
-            <button
-                type="submit"
-                class="submit-btn"
-            >
-                🚨 Submit Emergency Report
-            </button>
-
+            <button type="submit" class="submit-btn" id="submit-btn">&#128680; Submit Emergency Report</button>
         </form>
-
     </div>
-
 </div>
 
-
-<footer>
-    © 2026 Aapatma Saath | Emergency Reporting System
-</footer>
-
+<footer>&copy; 2026 Aapatma Saath | Emergency Reporting System</footer>
 
 <script>
+const locationInput = document.getElementById("location");
+const locationButton = document.getElementById("location-btn");
+const locationStatus = document.getElementById("location-status");
 
-function getLocation() {
-
-    const locationInput = document.getElementById("location");
-
+locationButton.addEventListener("click", function () {
     if (!navigator.geolocation) {
-
-        alert("Geolocation is not supported by your browser.");
-
+        locationStatus.textContent = "Location is not supported here. Please type it.";
         return;
     }
-
-    locationInput.value = "Getting location...";
+    locationButton.disabled = true;
+    locationStatus.textContent = "Getting your location...";
 
     navigator.geolocation.getCurrentPosition(
-
-        function(position) {
-
-            const latitude = position.coords.latitude;
-            const longitude = position.coords.longitude;
-
-            locationInput.value =
-                latitude + ", " + longitude;
+        function (position) {
+            const lat = position.coords.latitude.toFixed(6);
+            const lon = position.coords.longitude.toFixed(6);
+            const link = "https://maps.google.com/?q=" + lat + "," + lon;
+            // Keep any landmark already typed, and replace an older map link.
+            const typed = locationInput.value.split(" | https://maps.google.com")[0]
+                .replace(/^https:\/\/maps\.google\.com\S*$/, "").trim();
+            locationInput.value = typed ? typed + " | " + link : link;
+            locationStatus.textContent = "Location added (accurate to about " +
+                Math.round(position.coords.accuracy) + " m).";
+            locationButton.disabled = false;
         },
-
-        function(error) {
-
-            locationInput.value = "";
-
-            alert(
-                "Unable to get your location. Please enter it manually."
-            );
-        }
+        function () {
+            locationStatus.textContent = "Could not get your location. Please type it.";
+            locationButton.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
-}
+});
 
+// Stop a second tap from sending the same report twice.
+const submitButton = document.getElementById("submit-btn");
+document.getElementById("report-form").addEventListener("submit", function () {
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+});
+window.addEventListener("pageshow", function () {
+    submitButton.disabled = false;
+    submitButton.textContent = "\u{1F6A8} Submit Emergency Report";
+});
 </script>
 
 </body>
 </html>
-```
