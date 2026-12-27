@@ -1176,3 +1176,21 @@ footer p:last-child {
         font-size: 31px;
     }
 }
+
+
+/* =========================================
+   PHONE AND TABLET FIXES
+========================================= */
+
+/* The login page button rule was also stretching the menu's Login link */
+.navbar nav .login-btn {
+    width: auto;
+}
+
+@media (max-width: 900px) {
+    /* Stop the tall menu from covering the screen while scrolling */
+    .navbar {
+        position: static;
+        min-height: 0;
+    }
+}
