@@ -1,3 +1,4 @@
+﻿?variant="standard" id="83621" title="Complete Aapatma Saath Registration Template"}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,26 +17,25 @@
         body {
             font-family: Arial, Helvetica, sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #eaf7ff, #ffffff);
-            display: flex;
-            flex-direction: column;
-            color: #1f2937;
+            background: #f5f6f8;
+            color: #222;
         }
 
         .navbar {
             width: 100%;
-            background: white;
+            background: #fff;
             padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
         }
 
         .logo {
             font-size: 23px;
-            font-weight: 700;
-            color: #087ea4;
+            font-weight: 800;
+            color: #c62828;
+            text-decoration: none;
         }
 
         .nav-links {
@@ -45,69 +45,65 @@
 
         .nav-links a {
             text-decoration: none;
-            color: #374151;
+            color: #444;
             font-size: 14px;
             font-weight: 600;
         }
 
         .nav-links a:hover {
-            color: #087ea4;
+            color: #c62828;
         }
 
-        .page {
-            flex: 1;
+        .main-container {
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 45px 20px;
+            padding: 45px 18px;
         }
 
         .register-card {
             width: 100%;
-            max-width: 470px;
-            background: white;
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
-            border: 1px solid #e5eef3;
+            max-width: 650px;
+            background: #fff;
+            padding: 38px 42px;
+            border-radius: 14px;
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.08);
         }
 
         .icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 18px;
+            width: 58px;
+            height: 58px;
+            background: #fff0f0;
+            color: #c62828;
             border-radius: 50%;
-            background: #e8f7fc;
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 30px;
+            align-items: center;
+            font-size: 27px;
+            margin: 0 auto 15px;
         }
 
         h1 {
             text-align: center;
             font-size: 28px;
-            color: #12343b;
-            margin-bottom: 8px;
+            color: #222;
+            margin-bottom: 9px;
         }
 
         .subtitle {
             text-align: center;
-            color: #6b7280;
+            color: #777;
             font-size: 14px;
             margin-bottom: 28px;
-            line-height: 1.5;
         }
 
-        .error {
-            background: #fff1f2;
-            color: #dc2626;
-            border: 1px solid #fecdd3;
-            border-radius: 8px;
-            padding: 11px;
-            margin-bottom: 18px;
-            text-align: center;
-            font-size: 14px;
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #c62828;
+            margin: 25px 0 17px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
         }
 
         .form-group {
@@ -116,147 +112,143 @@
 
         label {
             display: block;
-            margin-bottom: 7px;
             font-size: 14px;
             font-weight: 600;
-            color: #374151;
+            margin-bottom: 8px;
+            color: #333;
         }
 
-        input,
-        select {
+        input, select {
             width: 100%;
             padding: 13px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 9px;
-            font-size: 15px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
             outline: none;
+            font-size: 14px;
+            background: #fff;
             transition: 0.2s;
         }
 
-        input:focus,
-        select:focus {
-            border-color: #087ea4;
-            box-shadow: 0 0 0 3px rgba(8, 126, 164, 0.10);
+        input:focus, select:focus {
+            border-color: #c62828;
+            box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.08);
         }
 
-        input::placeholder {
-            color: #9ca3af;
+        .password-wrapper {
+            position: relative;
         }
 
-        select {
-            padding: 13px 14px;
-            border: 1px solid #d1d5db;
-            border-radius: 9px;
-            font-size: 15px;
-            background: white;
-            color: #374151;
+        .password-wrapper input {
+            padding-right: 75px;
         }
 
-        .section-heading {
-            margin: 26px 0 14px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e7eb;
-            color: #12343b;
-            font-size: 17px;
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #c62828;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
         }
 
-        .consent-row {
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .consent {
             display: flex;
             align-items: flex-start;
-            gap: 9px;
-            margin: 12px 0 18px;
-            color: #4b5563;
-            font-size: 12px;
-            line-height: 1.5;
+            gap: 10px;
+            margin: 22px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
         }
 
-        .consent-row input {
-            width: auto;
-            margin-top: 2px;
+        .consent input {
+            width: 16px;
+            height: 16px;
+            margin-top: 3px;
+            accent-color: #c62828;
+            flex-shrink: 0;
         }
 
-        .password-note {
-            margin-top: 6px;
-            font-size: 12px;
-            color: #6b7280;
+        .consent label {
+            font-weight: 400;
+            margin: 0;
+            cursor: pointer;
         }
 
-        .register-button {
+        .error-message {
+            background: #fff0f0;
+            border: 1px solid #f3b6b6;
+            color: #b71c1c;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .register-btn {
             width: 100%;
-            padding: 13px;
-            margin-top: 5px;
+            padding: 14px;
             border: none;
-            border-radius: 9px;
-            background: #087ea4;
+            border-radius: 7px;
+            background: #c62828;
             color: white;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
         }
 
-        .register-button:hover {
-            background: #066b8b;
+        .register-btn:hover {
+            background: #a91f1f;
             transform: translateY(-1px);
         }
 
-        .login-box {
-            margin-top: 22px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e7eb;
-            text-align: center;
-        }
-
         .login-text {
-            color: #6b7280;
+            text-align: center;
+            margin-top: 23px;
             font-size: 14px;
-            margin-bottom: 10px;
+            color: #666;
         }
 
-        .login-button {
-            display: block;
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #087ea4;
-            border-radius: 9px;
-            color: #087ea4;
-            background: white;
-            text-decoration: none;
-            font-size: 15px;
+        .login-text a {
+            color: #c62828;
             font-weight: 700;
-            transition: 0.2s;
-        }
-
-        .login-button:hover {
-            background: #eaf7ff;
+            text-decoration: none;
         }
 
         .back-home {
             display: block;
             text-align: center;
-            margin-top: 22px;
+            margin-top: 17px;
+            color: #666;
             text-decoration: none;
-            color: #087ea4;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
         }
 
         .back-home:hover {
-            text-decoration: underline;
+            color: #c62828;
         }
 
         footer {
             text-align: center;
-            padding: 18px;
-            font-size: 13px;
-            color: #6b7280;
-            background: white;
-            border-top: 1px solid #eef2f4;
+            padding: 20px;
+            color: #888;
+            font-size: 12px;
         }
 
         @media (max-width: 600px) {
             .navbar {
-                padding: 16px 20px;
+                padding: 17px 5%;
             }
 
             .nav-links {
@@ -264,11 +256,11 @@
             }
 
             .register-card {
-                padding: 28px 22px;
+                padding: 27px 21px;
             }
 
             h1 {
-                font-size: 25px;
+                font-size: 24px;
             }
         }
     </style>
@@ -277,10 +269,7 @@
 <body>
 
     <nav class="navbar">
-
-        <div class="logo">
-            🚨 Aapatma Saath
-        </div>
+        <a href="/" class="logo">AAPATMA SAATH</a>
 
         <div class="nav-links">
             <a href="/">Home</a>
@@ -288,177 +277,174 @@
             <a href="/#how-it-works">How It Works</a>
             <a href="/#about">About</a>
         </div>
-
     </nav>
 
-    <main class="page">
+    <main class="main-container">
 
         <div class="register-card">
 
-            <div class="icon">
-                👤
-            </div>
+            <div class="icon">&#128100;</div>
 
             <h1>Create Account</h1>
 
             <p class="subtitle">
-                Register to use Aapatma Saath emergency services.
+                Register to use Aapatma Saath emergency reporting services.
             </p>
 
             {% if error %}
-                <div class="error">
-                    ❌ {{ error }}
+                <div class="error-message">
+                    {{ error }}
                 </div>
             {% endif %}
 
             <form method="POST" action="/register">
 
+                <h2 class="section-title">Personal Information</h2>
+
                 <div class="form-group">
                     <label for="full_name">Full Name</label>
-
                     <input
                         type="text"
                         id="full_name"
                         name="full_name"
                         placeholder="Enter your full name"
-                        required
-                    >
+                        maxlength="100"
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email Address</label>
-
                     <input
                         type="email"
                         id="email"
                         name="email"
                         placeholder="Enter your email address"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label for="username">Username</label>
-
                     <input
                         type="text"
                         id="username"
                         name="username"
                         placeholder="Choose a username"
-                        minlength="3"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
 
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Create a password"
-                        minlength="6"
-                        required
-                    >
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            required>
 
-                    <div class="password-note">
-                        Password must be at least 6 characters.
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()">
+                            SHOW
+                        </button>
                     </div>
+
+                    <p class="hint">
+                        Password must be at least 6 characters.
+                    </p>
                 </div>
 
-                <h2 class="section-heading">Emergency Contact Details</h2>
+                <h2 class="section-title">
+                    Emergency Contact Information
+                </h2>
 
-                <p class="password-note" style="margin: -5px 0 15px;">
+                <p class="hint" style="margin-bottom: 17px;">
                     Add someone we may contact if you report an emergency.
                 </p>
 
                 <div class="form-group">
-                    <label for="emergency_contact_name">Contact Person's Full Name</label>
+                    <label for="emergency_contact_name">
+                        Contact Person's Full Name
+                    </label>
+
                     <input
                         type="text"
                         id="emergency_contact_name"
                         name="emergency_contact_name"
                         placeholder="Enter contact person's name"
                         maxlength="100"
-                        required
-                    >
+                        required>
                 </div>
 
                 <div class="form-group">
-                    <label for="emergency_contact_relationship">Relationship</label>
+                    <label for="emergency_contact_relationship">
+                        Relationship
+                    </label>
+
                     <select
                         id="emergency_contact_relationship"
                         name="emergency_contact_relationship"
-                        required
-                    >
+                        required>
+
                         <option value="">Select relationship</option>
-                        <option>Father</option>
-                        <option>Mother</option>
-                        <option>Brother</option>
-                        <option>Sister</option>
-                        <option>Spouse</option>
-                        <option>Son</option>
-                        <option>Daughter</option>
-                        <option>Friend</option>
-                        <option>Relative</option>
-                        <option>Other</option>
+                        <option value="Father">Father</option>
+                        <option value="Mother">Mother</option>
+                        <option value="Brother">Brother</option>
+                        <option value="Sister">Sister</option>
+                        <option value="Spouse">Spouse</option>
+                        <option value="Son">Son</option>
+                        <option value="Daughter">Daughter</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Relative">Relative</option>
+                        <option value="Other">Other</option>
+
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="emergency_contact_phone">Contact Phone Number</label>
+                    <label for="emergency_contact_phone">
+                        Contact Phone Number
+                    </label>
+
                     <input
                         type="tel"
                         id="emergency_contact_phone"
                         name="emergency_contact_phone"
-                        placeholder="e.g. 98XXXXXXXX or +97798XXXXXXXX"
+                        placeholder="Enter contact phone number"
                         inputmode="tel"
                         maxlength="20"
-                        required
-                    >
+                        required>
                 </div>
 
-                <label class="consent-row" for="contact_consent">
+                <div class="consent">
                     <input
                         type="checkbox"
                         id="contact_consent"
                         name="contact_consent"
                         value="yes"
-                        required
-                    >
-                    <span>I confirm that this person knows about and agrees to being listed as my emergency contact.</span>
-                </label>
+                        required>
 
-                <button
-                    type="submit"
-                    class="register-button"
-                >
-                    👤 Create Account
+                    <label for="contact_consent">
+                        I confirm that this person knows about and agrees
+                        to being listed as my emergency contact.
+                    </label>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create My Account
                 </button>
 
             </form>
 
-            <div class="login-box">
+            <p class="login-text">
+                Already have an account?
+                <a href="/login">Login</a>
+            </p>
 
-                <p class="login-text">
-                    Already have an account?
-                </p>
-
-                <a
-                    href="/login"
-                    class="login-button"
-                >
-                    🔐 Login
-                </a>
-
-            </div>
-
-            <a
-                href="/"
-                class="back-home"
-            >
-                ← Back to Home
+            <a href="/" class="back-home">
+                &#8592; Back to Home
             </a>
 
         </div>
@@ -466,8 +452,23 @@
     </main>
 
     <footer>
-        © 2026 Aapatma Saath | Emergency Reporting System
+        &copy; 2026 Aapatma Saath | Emergency Reporting System
     </footer>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "HIDE";
+            } else {
+                password.type = "password";
+                button.textContent = "SHOW";
+            }
+        }
+    </script>
 
 </body>
 </html>
