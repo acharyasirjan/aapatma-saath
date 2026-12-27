@@ -7,13 +7,20 @@
     <meta name="theme-color" content="#a50000">
     <title>Aapatma Saath | Emergency Reporting Platform</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .call-bar { background: #fff; color: #222; padding: 16px; text-align: center; border-bottom: 4px solid #a50000; }
+        .call-bar p { margin: 0 0 10px; font-weight: 700; }
+        .call-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .call-buttons a { flex: 1 1 140px; max-width: 220px; min-height: 48px; display: flex; align-items: center; justify-content: center; background: #a50000; color: #fff; border-radius: 8px; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+        .call-buttons a:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+    </style>
 </head>
 
 <body>
 
     <!-- MAIN NAVIGATION -->
     <header class="navbar">
-        <div class="logo">🚨 Aapatma Saath</div>
+        <div class="logo">&#128680; Aapatma Saath</div>
         <nav aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#emergency">Emergencies</a>
@@ -24,8 +31,18 @@
         </nav>
     </header>
 
-    <!-- HERO -->
     <main>
+        <!-- ONE-TAP EMERGENCY CALLS -->
+        <section class="call-bar" aria-label="Call emergency services">
+            <p>In danger? Call now. Submitting a report here does not call emergency services.</p>
+            <div class="call-buttons">
+                <a href="tel:100">&#128222; Police 100</a>
+                <a href="tel:101">&#128222; Fire 101</a>
+                <a href="tel:102">&#128222; Ambulance 102</a>
+            </div>
+        </section>
+
+        <!-- HERO -->
         <section id="home" class="hero">
             <div class="hero-content">
                 <p class="small-title">EMERGENCY REPORTING PLATFORM</p>
@@ -36,7 +53,7 @@
                     details and location information.
                 </p>
                 <div class="hero-buttons">
-                    <a href="/report" class="btn primary">🚨 Report an Emergency</a>
+                    <a href="/report" class="btn primary">&#128680; Report an Emergency</a>
                     <a href="#how-it-works" class="btn secondary">Learn How It Works</a>
                 </div>
             </div>
@@ -44,12 +61,12 @@
 
         <!-- QUICK REPORT BANNER -->
         <section class="emergency-help" aria-label="Quick emergency reporting">
-            <div class="help-icon">🚑</div>
+            <div class="help-icon">&#128657;</div>
             <div>
                 <h2>Need to Report an Emergency?</h2>
                 <p>Submit the incident type, relevant details and available location information.</p>
             </div>
-            <a href="/report" class="btn primary">Report Now →</a>
+            <a href="/report" class="btn primary">Report Now &rarr;</a>
         </section>
 
         <!-- EMERGENCY CATEGORIES -->
@@ -62,45 +79,45 @@
 
             <div class="emergency-grid">
                 <article class="emergency-card">
-                    <div class="card-icon">🚗</div>
+                    <div class="card-icon">&#128663;</div>
                     <h3>Accident</h3>
                     <p>Report road accidents and other incident-related emergencies.</p>
-                    <a href="/report?type=Accident" class="report-link">Report Accident →</a>
+                    <a href="/report?type=Accident" class="report-link">Report Accident &rarr;</a>
                 </article>
 
                 <article class="emergency-card">
-                    <div class="card-icon">🔥</div>
+                    <div class="card-icon">&#128293;</div>
                     <h3>Fire</h3>
                     <p>Share information about fires and potentially dangerous situations.</p>
-                    <a href="/report?type=Fire" class="report-link">Report Fire →</a>
+                    <a href="/report?type=Fire" class="report-link">Report Fire &rarr;</a>
                 </article>
 
                 <article class="emergency-card">
-                    <div class="card-icon">🐍</div>
+                    <div class="card-icon">&#128013;</div>
                     <h3>Snake Bite</h3>
                     <p>Submit details about a snake bite incident and its location.</p>
-                    <a href="/report?type=Snake%20Bite" class="report-link">Report Snake Bite →</a>
+                    <a href="/report?type=Snake%20Bite" class="report-link">Report Snake Bite &rarr;</a>
                 </article>
 
                 <article class="emergency-card">
-                    <div class="card-icon">🏥</div>
+                    <div class="card-icon">&#127973;</div>
                     <h3>Medical Emergency</h3>
                     <p>Report urgent medical situations with the available incident details.</p>
-                    <a href="/report?type=Medical%20Emergency" class="report-link">Report Medical Emergency →</a>
+                    <a href="/report?type=Medical%20Emergency" class="report-link">Report Medical Emergency &rarr;</a>
                 </article>
 
                 <article class="emergency-card">
-                    <div class="card-icon">🌊</div>
+                    <div class="card-icon">&#127754;</div>
                     <h3>Natural Disaster</h3>
                     <p>Report floods, landslides and other natural-disaster incidents.</p>
-                    <a href="/report?type=Natural%20Disaster" class="report-link">Report Disaster →</a>
+                    <a href="/report?type=Natural%20Disaster" class="report-link">Report Disaster &rarr;</a>
                 </article>
 
                 <article class="emergency-card">
-                    <div class="card-icon">⚠️</div>
+                    <div class="card-icon">&#9888;&#65039;</div>
                     <h3>Other Emergency</h3>
                     <p>Report an emergency that does not fit the categories listed above.</p>
-                    <a href="/report?type=Other%20Emergency" class="report-link">Report Other →</a>
+                    <a href="/report?type=Other%20Emergency" class="report-link">Report Other &rarr;</a>
                 </article>
             </div>
         </section>
@@ -164,14 +181,14 @@
                 address below.
             </p>
             <div class="contact-info">
-                <p>📧 Email: support@aapatmasaath.com</p>
+                <p>&#128231; Email: support@aapatmasaath.com</p>
             </div>
         </section>
     </main>
 
     <!-- FOOTER -->
     <footer>
-        <p>© 2026 Aapatma Saath. All Rights Reserved.</p>
+        <p>&copy; 2026 Aapatma Saath. All Rights Reserved.</p>
         <p>Emergency Reporting &amp; Assistance Platform</p>
         <p>For life-threatening emergencies, contact the appropriate local emergency service directly.</p>
     </footer>
