@@ -20,8 +20,7 @@ from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash
 
 from database import initialize_database, create_user
-from postgres_check import test_postgres_connection
-
+from postgres_database import initialize_postgres_database
 
 # ==================================================
 # FLASK APPLICATION
@@ -69,15 +68,24 @@ os.makedirs(
 
 
 # ==================================================
-# INITIALIZE USER DATABASE
+# INITIALIZE DATABASES
 # ==================================================
 
+# Initialize existing SQLite database
 initialize_database()
-# ==================================================
-# TEST POSTGRESQL CONNECTION
-# ==================================================
 
-test_postgres_connection()
+# Initialize PostgreSQL database on Render
+if os.environ.get("DATABASE_URL"):
+    try:
+        initialize_postgres_database()
+        print("POSTGRES DATABASE: INITIALIZED SUCCESSFULLY")
+
+    except Exception as error:
+        print(
+            "POSTGRES DATABASE INITIALIZATION FAILED:",
+            type(error).__name__
+        )
+        raise
 
 
 # ==================================================
