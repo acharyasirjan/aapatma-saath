@@ -20,6 +20,7 @@ from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash
 
 from database import initialize_database, create_user
+from postgres_check import test_postgres_connection
 
 
 # ==================================================
@@ -72,6 +73,11 @@ os.makedirs(
 # ==================================================
 
 initialize_database()
+# ==================================================
+# TEST POSTGRESQL CONNECTION
+# ==================================================
+
+test_postgres_connection()
 
 
 # ==================================================
