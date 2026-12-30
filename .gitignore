@@ -1,0 +1,25 @@
+﻿# Private credentials
+/config/database.php
+/config/email_config.php
+.env
+.env.*
+
+# Uploaded emergency report photos
+/uploads/reports/*
+!/uploads/reports/.htaccess
+
+# Temporary testing files
+/test_email.php
+
+# Database backups and exports
+*.sql
+*.sqlite
+*.db
+*backup*
+
+# Logs
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store
